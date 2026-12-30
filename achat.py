@@ -145,7 +145,7 @@ def decode(s: str) -> str:
     bits: list[int] = []
     for tk in toks:
         if not tk or any(c != "a" for c in tk):
-            raise DecodeError(f"contain non-a character：{tk[:12]!r} (only accept 'a')")
+            raise DecodeError(f"contains a non-'a' character: {tk[:12]!r} (only 'a' is accepted)")
         if len(tk) > 16:
             raise DecodeError(f"one fragment of the 'a' is too long to be recognized (len {len(tk)})")
         bits.extend(bits_of(len(tk) - 1, 4))
@@ -214,7 +214,7 @@ def decode(s: str) -> str:
         out.append(cp)
 
     if pos != end:
-        raise DecodeError("there is extra content at the end of the onlt-a text")
+        raise DecodeError("there is extra content at the end of the only-a text")
     return "".join(chr(c) for c in out)
 
 
