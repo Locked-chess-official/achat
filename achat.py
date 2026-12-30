@@ -11,8 +11,8 @@ class FGK:
             self.sym = sym
             self.weight = weight
             self.parent = parent
-            self.left = None
-            self.right = None
+            self.left: FGK.Node | None = None
+            self.right: FGK.Node | None = None
             self.order = order
 
     def __init__(self):
@@ -192,7 +192,7 @@ def decode(s: str) -> str:
         node = t.root
         if t.root is not t.nyt:
             while not t.is_leaf(node):
-                node = node.right if rbit() else node.left
+                node = node.right if rbit() else node.left # type: ignore
         if node is t.nyt:
             b0 = rbit()
             if b0 == 0:
@@ -209,7 +209,7 @@ def decode(s: str) -> str:
             nl = t.insert(cp)
             t.update(nl)
         else:
-            cp = node.sym
+            cp = node.sym # type: ignore
             t.update(node)
         out.append(cp)
 
